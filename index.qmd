@@ -9,6 +9,7 @@ title: "`r switch(Sys.getenv('QUARTO_PROFILE'), 'english' = 'Home page', 'german
 
 # load libraries
 library(dplyr)
+library(gt)
 
 # load data
 load("./data/data.Rdata")
@@ -47,13 +48,19 @@ In the table below you can find all tracks within the Spellfoce Soundtrack excep
 #| warning: false
 # output table
 tableData |>
-  select(file, campaignSong, youtubeLink, mapsEN) |>
+  select(campaignSong, file, youtubeLink, mapsEN) |>
   rename(
     Track = file,
-    Campaign = campaignSong,
     Youtube = youtubeLink,
     Maps = mapsEN
-  )
+  ) |>
+  gt(groupname_col = 'campaignSong') |>
+  fmt_markdown(c('Youtube', 'Maps')) |>
+  tab_style(
+    style = cell_text(weight = 'bold'),
+    locations = cells_column_labels()
+  ) |>
+  opt_css('.gt_group_heading {text-align: center !important}')
 ```
 :::
 
@@ -91,12 +98,18 @@ In der folgenden Übersicht finden Sie alle Titel des Spellforce Soundtracks. Au
 #| warning: false
 # output table
 tableData |>
-  select(file, campaignSong, youtubeLink, mapsDE) |>
+  select(campaignSong, file, youtubeLink, mapsDE) |>
   rename(
     Lied = file,
-    Kampagne = campaignSong,
     Youtube = youtubeLink,
     Karten = mapsDE
-  )
+  ) |>
+  gt(groupname_col = 'campaignSong') |>
+  fmt_markdown(c('Youtube', 'Karten')) |>
+  tab_style(
+    style = cell_text(weight = 'bold'),
+    locations = cells_column_labels()
+  ) |>
+  opt_css('.gt_group_heading {text-align: center !important}')
 ```
 :::
