@@ -98,10 +98,10 @@ In der folgenden Übersicht finden Sie alle Titel des Spellforce Soundtracks. Au
 #| warning: false
 # output table
 tableData |>
-  select(campaignSong, file_link, mapsEN) |>
+  select(campaignSong, file_link, mapsDE) |>
   rename(
     Lied = file_link,
-    Karten = mapsEN
+    Karten = mapsDE
   ) |>
   gt(groupname_col = 'campaignSong') |>
   fmt_markdown(c(Lied, Karten)) |>
